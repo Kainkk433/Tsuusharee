@@ -19,6 +19,8 @@ jobs:
 
       - name: Cache da compilação (deixa as próximas bem mais rápidas)
         uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
 
       - name: Compilar (release)
         shell: bash

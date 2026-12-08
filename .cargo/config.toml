@@ -1,0 +1,3 @@
+[env]
+# CMake 4.x recusa projetos antigos (libopus do audiopus_sys) sem isso
+CMAKE_POLICY_VERSION_MINIMUM = "3.5"

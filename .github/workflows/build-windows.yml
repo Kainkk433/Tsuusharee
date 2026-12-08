@@ -1,0 +1,49 @@
+# Compila o TsuuShare.exe na nuvem (Windows) a cada envio de arquivos.
+# O .exe aparece em: aba "Actions" -> execução mais recente -> "Artifacts" -> TsuuShare-windows
+name: Gerar TsuuShare.exe
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache da compilação (deixa as próximas bem mais rápidas)
+        uses: Swatinem/rust-cache@v2
+
+      - name: Compilar (release)
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo build --release 2>&1 | tee build-log.txt
+        env:
+          CARGO_TERM_COLOR: never
+
+      - name: Juntar o .exe
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item target/release/tsuushare.exe dist/TsuuShare.exe
+          Copy-Item README.md dist/
+
+      - name: Enviar o .exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: TsuuShare-windows
+          path: dist/
+
+      - name: Enviar log de erro (se falhar)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: log-de-erro
+          path: build-log.txt

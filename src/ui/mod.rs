@@ -665,7 +665,7 @@ impl App {
                 let (hdr, _) = ui.allocate_exact_size(vec2(240.0, 48.0), Sense::hover());
                 ui.painter().line_segment(
                     [hdr.left_bottom(), hdr.right_bottom()],
-                    egui::Stroke::new(1.0, RAIL),
+                    egui::Stroke::new(1.0_f32, RAIL),
                 );
                 ui.scope_builder(
                     egui::UiBuilder::new().max_rect(hdr.shrink2(vec2(12.0, 0.0))),
@@ -1138,7 +1138,7 @@ impl App {
         let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 48.0), Sense::hover());
         ui.painter().line_segment(
             [rect.left_bottom(), rect.right_bottom()],
-            egui::Stroke::new(1.0, RAIL),
+            egui::Stroke::new(1.0_f32, RAIL),
         );
         ui.scope_builder(
             egui::UiBuilder::new().max_rect(rect.shrink2(vec2(16.0, 0.0))),
@@ -1570,14 +1570,13 @@ impl App {
         let Some(modal) = self.modal.take() else {
             return;
         };
-        let mut keep = true;
-        match &modal {
-            Modal::AddRoom => keep = self.add_room_modal(ctx),
-            Modal::Invite(id) => keep = self.invite_modal(ctx, id),
-            Modal::DeleteRoom(id) => keep = self.confirm_modal(ctx, id, true),
-            Modal::LeaveRoom(id) => keep = self.confirm_modal(ctx, id, false),
-            Modal::Share => keep = self.share_modal(ctx),
-        }
+        let keep = match &modal {
+            Modal::AddRoom => self.add_room_modal(ctx),
+            Modal::Invite(id) => self.invite_modal(ctx, id),
+            Modal::DeleteRoom(id) => self.confirm_modal(ctx, id, true),
+            Modal::LeaveRoom(id) => self.confirm_modal(ctx, id, false),
+            Modal::Share => self.share_modal(ctx),
+        };
         if keep && self.modal.is_none() {
             self.modal = Some(modal);
         }

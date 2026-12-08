@@ -12,7 +12,6 @@ path = "src/main.rs"
 # UI
 eframe = "0.31"
 egui = { version = "0.31", features = ["bytemuck"] }
-egui_extras = { version = "0.31", features = ["http", "image"] }
 image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
 
 # async / rede

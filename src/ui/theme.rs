@@ -32,12 +32,12 @@ pub fn apply(ctx: &egui::Context) {
     v.override_text_color = Some(TEXT_SOFT);
     v.hyperlink_color = Color32::from_rgb(0x00, 0xa8, 0xfc);
     v.selection.bg_fill = BLURPLE;
-    v.selection.stroke = Stroke::new(1.0, TEXT);
+    v.selection.stroke = Stroke::new(1.0_f32, TEXT);
     v.window_stroke = Stroke::NONE;
     v.window_corner_radius = CornerRadius::same(8);
     v.menu_corner_radius = CornerRadius::same(6);
-    v.widgets.noninteractive.bg_stroke = Stroke::new(1.0, DIVIDER);
-    v.widgets.noninteractive.fg_stroke = Stroke::new(1.0, TEXT_SOFT);
+    v.widgets.noninteractive.bg_stroke = Stroke::new(1.0_f32, DIVIDER);
+    v.widgets.noninteractive.fg_stroke = Stroke::new(1.0_f32, TEXT_SOFT);
     for (w, fill) in [
         (&mut v.widgets.inactive, Color32::from_rgb(0x4e, 0x50, 0x58)),
         (&mut v.widgets.hovered, Color32::from_rgb(0x6d, 0x6f, 0x78)),
@@ -48,7 +48,7 @@ pub fn apply(ctx: &egui::Context) {
         w.bg_fill = fill;
         w.bg_stroke = Stroke::NONE;
         w.corner_radius = CornerRadius::same(4);
-        w.fg_stroke = Stroke::new(1.0, TEXT);
+        w.fg_stroke = Stroke::new(1.0_f32, TEXT);
         w.expansion = 0.0;
     }
     ctx.set_visuals(v);

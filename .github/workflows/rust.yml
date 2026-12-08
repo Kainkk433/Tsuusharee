@@ -1,0 +1,40 @@
+name: Build e Release Windows
+
+on:
+  push:
+    tags:
+      - 'v*' # Roda automaticamente quando você enviar uma tag (ex: v0.2.0)
+  workflow_dispatch: # Permite rodar manualmente pela aba Actions
+
+permissions:
+  contents: write # Permissão necessária para criar a Release
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Instalar Rust estável
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache de dependências (acelera builds futuros)
+        uses: Swatinem/rust-cache@v2
+
+      - name: Compilar o .exe em modo Release
+        run: cargo build --release
+
+      - name: Salvar Artifact (para testes manuais)
+        uses: actions/upload-artifact@v4
+        with:
+          name: executavel-windows
+          path: target/release/*.exe
+
+      - name: Publicar na aba Releases do GitHub
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: target/release/*.exe
+          generate_release_notes: true

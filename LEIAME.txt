@@ -1,0 +1,11 @@
+AnyMonit - como usar
+
+1. Segundo monitor (uma vez): instale o "Virtual Display Driver"
+   https://github.com/VirtualDrivers/Virtual-Display-Driver
+   No vdd_settings.xml dele, adicione 720x1600 e 1600x720 (e as outras que for usar),
+   depois reinicie o driver. Em Configurações > Tela, deixe em "Estender".
+2. Rode build_exe.bat e abra AnyMonit.exe (permita no firewall, rede privada).
+3. Celular: ative Depuração USB, conecte o cabo e rode build_apk.bat (compila e instala).
+4. Para o cabo funcionar com o .exe, o adb.exe precisa estar no PATH, ou copie
+   adb.exe, AdbWinApi.dll e AdbWinUsbApi.dll (pasta platform-tools) para junto do .exe.
+5. No celular, digite IP, porta e token. Depois disso conecta sozinho.
